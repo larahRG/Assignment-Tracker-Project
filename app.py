@@ -9,7 +9,8 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
-# Create the database table
+# Create the database automatically so users
+# do not need to set it up manually.
 with get_db() as db:
     db.execute("""
         CREATE TABLE IF NOT EXISTS tasks (
@@ -28,6 +29,8 @@ def index():
         subject = request.form.get("subject")
         due_date = request.form.get("due_date")
 
+        # Require all three fields to prevent
+        # incomplete assignments from being saved.
         if title and subject and due_date:
             with get_db() as db:
                 db.execute(
@@ -35,6 +38,9 @@ def index():
                     (title, subject, due_date)
                 )
 
+        # Prevent duplicate submissions when
+        # the user refreshes the page.
+        return redirect("/")
         return redirect("/")
 
     with get_db() as db:
