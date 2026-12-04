@@ -107,14 +107,12 @@ If I had another two weeks to work on this project, I would:
 
 ## Screenshots
 
-### Assignment Tracker Homepage
+### Assignment Tracker in Action
 
-![Homepage](screenshots/homepage.png)
+![Assignment Tracker](assignments.png)
 
-### Adding and Completing Assignments
-
-![Assignments](screenshots/assignments.png)
-
+This screenshot shows assignments with their subjects,
+due dates, and completion status.
 ## Credits and Acknowledgments
 
 - Flask: Used to create the web application and handle routes.
